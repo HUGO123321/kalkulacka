@@ -74,7 +74,6 @@ Nejprve je potřeba mít nastavené Android SDK a JDK. Poté:
 
 ```bash
 npm install
-npm install @capacitor/android@^8.5.0
 npx cap add android
 npx capacitor-assets generate --android
 npm run android:sync
