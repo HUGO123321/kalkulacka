@@ -7,10 +7,8 @@
     "start": "ionic serve",
     "build": "ng build",
     "build:ionic": "ionic build",
-    "lint": "ng lint",
     "android:sync": "npm run build:ionic && cap sync android",
-    "android:open": "cap open android",
-    "test": "ng test"
+    "android:open": "cap open android"
   },
   "dependencies": {
     "@angular/animations": "^22.0.0",
@@ -36,6 +34,7 @@
     "@angular/compiler-cli": "^22.0.0",
     "@capacitor/cli": "^8.5.0",
     "@ionic/cli": "^7.2.0",
-    "typescript": "~6.0.0"
+    "typescript": "~6.0.0",
+    "@capacitor/assets": "^3.0.5"
   }
 }

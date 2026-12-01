@@ -20,7 +20,7 @@ Tato verze představuje přibližně **60 % plánovaného rozsahu**. Obsahuje fu
 - Samostatné obrazovky Kalkulačka, Historie a Nastavení.
 - Volitelná haptická odezva pomocí Capacitor Haptics.
 - Přepínání tmavého a světlého vzhledu.
-- Vlastní vektorová ikona.
+- Vlastní ikona ve formátu SVG a PNG; zdrojový PNG je připraven pro generování Android launcher ikon.
 
 ### Zatím nedokončeno / prostor pro druhou část týmu
 
@@ -76,6 +76,7 @@ Nejprve je potřeba mít nastavené Android SDK a JDK. Poté:
 npm install
 npm install @capacitor/android@^8.5.0
 npx cap add android
+npx capacitor-assets generate --android
 npm run android:sync
 ```
 
@@ -95,7 +96,7 @@ cd android
 
 Výsledný soubor bude v `android/app/build/outputs/apk/debug/app-debug.apk`.
 
-Při každé další změně webového kódu stačí spustit `npm run android:sync` a znovu sestavit APK.
+Při každé další změně webového kódu stačí spustit `npm run android:sync` a znovu sestavit APK. Zdroj ikony pro `capacitor-assets` je v adresáři `assets/`.
 
 ## Struktura
 
