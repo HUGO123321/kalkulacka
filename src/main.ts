@@ -1,5 +1,5 @@
 import { bootstrapApplication } from '@angular/platform-browser';
-import { provideIonicAngular } from '@ionic/angular/standalone';
+import { provideIonicAngular } from '@ionic/angular';
 import { provideRouter } from '@angular/router';
 import { addIcons } from 'ionicons';
 import { calculatorOutline, timeOutline, settingsOutline, trashOutline, copyOutline, backspaceOutline, moonOutline, sunnyOutline } from 'ionicons/icons';

@@ -1,5 +1,5 @@
 import { Component, OnInit, inject } from '@angular/core';
-import { IonContent, IonHeader, IonItem, IonLabel, IonList, IonNote, IonSegment, IonSegmentButton, IonTitle, IonToggle, IonToolbar } from '@ionic/angular/standalone';
+import { IonContent, IonHeader, IonItem, IonLabel, IonList, IonNote, IonSegment, IonSegmentButton, IonTitle, IonToggle, IonToolbar } from '@ionic/angular';
 import { CalculatorSettingsService } from '../../services/calculator-settings.service';
 import type { AngleMode } from '../../models/calculation.model';
 

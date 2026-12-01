@@ -1,5 +1,5 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
-import { IonButton, IonContent, IonHeader, IonTitle, IonToolbar } from '@ionic/angular/standalone';
+import { IonButton, IonContent, IonHeader, IonTitle, IonToolbar } from '@ionic/angular';
 import { Haptics, ImpactStyle } from '@capacitor/haptics';
 import { ExpressionEvaluatorService } from '../../services/expression-evaluator.service';
 import { CalculationHistoryService } from '../../services/calculation-history.service';
@@ -26,12 +26,30 @@ export class CalculatorPage implements OnInit {
   }
 
   async press(value: string): Promise<void> {
-    await this.feedback();
+    // Haptická odezva nesmí blokovat ovládání kalkulačky.
+    void this.feedback();
+
     this.error.set('');
-    if (value === 'AC') { this.clear(); return; }
-    if (value === '⌫') { this.backspace(); return; }
-    if (value === '=') { await this.calculate(); return; }
-    if (this.justCalculated && /[0-9.(πe]/.test(value)) this.expression.set('');
+
+    if (value === 'AC') {
+      this.clear();
+      return;
+    }
+
+    if (value === '⌫') {
+      this.backspace();
+      return;
+    }
+
+    if (value === '=') {
+      await this.calculate();
+      return;
+    }
+
+    if (this.justCalculated && /[0-9.(πe]/.test(value)) {
+      this.expression.set('');
+    }
+
     this.justCalculated = false;
     this.expression.update((current) => current + value);
   }
