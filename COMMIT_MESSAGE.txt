@@ -1,0 +1,1 @@
+chore: zalozeni Ionic Angular projektu

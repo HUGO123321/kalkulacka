@@ -9,3 +9,5 @@ android/app/build/
 .DS_Store
 *.log
 .env
+
+.angular/
