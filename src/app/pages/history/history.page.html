@@ -1,0 +1,29 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-title>Historie výpočtů</ion-title>
+    @if (history.records().length > 0) {
+      <ion-button slot="end" fill="clear" color="danger" (click)="confirmClear()">Vymazat</ion-button>
+    }
+  </ion-toolbar>
+</ion-header>
+<ion-content>
+  @if (!history.ready()) {
+    <div class="empty-state">Načítám historii…</div>
+  } @else if (history.records().length === 0) {
+    <div class="empty-state"><div class="empty-icon">∑</div><h2>Zatím žádné výpočty</h2><p>Provedené výpočty se zobrazí zde.</p></div>
+  } @else {
+    <ion-list lines="none" class="history-list">
+      @for (record of history.records(); track record.id) {
+        <ion-item class="history-item">
+          <ion-label>
+            <h2>{{ record.expression }}</h2>
+            <p>{{ record.createdAt | date:'d. M. yyyy, HH:mm' }}</p>
+          </ion-label>
+          <div class="history-result">{{ record.result }}</div>
+          <ion-button slot="end" fill="clear" color="danger" aria-label="Odstranit záznam" (click)="history.remove(record.id)">×</ion-button>
+        </ion-item>
+      }
+    </ion-list>
+    <p class="history-footer">Zobrazeno maximálně 100 posledních výpočtů.</p>
+  }
+</ion-content>
