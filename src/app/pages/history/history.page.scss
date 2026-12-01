@@ -1,0 +1,9 @@
+.history-list { background: transparent; padding: 8px 12px; }
+.history-item { --background: var(--app-panel); --border-radius: 14px; --padding-start: 14px; --inner-padding-end: 4px; margin: 8px 0; border: 1px solid var(--app-border); border-radius: 14px; }
+.history-item h2 { color: var(--app-muted); font-size: .95rem; overflow-wrap: anywhere; }
+.history-item p { color: var(--app-muted); font-size: .72rem; }
+.history-result { color: var(--app-text); font-size: 1.1rem; font-weight: 650; max-width: 42%; overflow-wrap: anywhere; text-align: right; }
+.empty-state { min-height: 65vh; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--app-muted); text-align: center; padding: 24px; }
+.empty-state h2 { color: var(--app-text); margin-bottom: 4px; }
+.empty-icon { font-size: 3.5rem; color: var(--app-accent); }
+.history-footer { text-align: center; color: var(--app-muted); font-size: .75rem; padding: 12px; }
