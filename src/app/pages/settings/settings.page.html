@@ -1,5 +1,7 @@
+<!-- Záhlaví obrazovky nastavení. -->
 <ion-header class="ion-no-border"><ion-toolbar><ion-title>Nastavení</ion-title></ion-toolbar></ion-header>
 <ion-content>
+  <!-- Jednotlivé položky mění nastavení sdílené napříč aplikací. -->
   <ion-list inset="true" class="settings-list">
     <ion-item>
       <ion-label><h2>Úhlová jednotka</h2><p>Jednotka pro goniometrické funkce</p></ion-label>
@@ -17,6 +19,7 @@
       <ion-toggle slot="end" [checked]="settings.darkTheme()" (ionChange)="changeTheme($event)" />
     </ion-item>
   </ion-list>
+  <!-- Krátké informace o aplikaci a použité technologické platformě. -->
   <section class="about-card">
     <h2>Vědecká kalkulačka</h2>
     <p>Studentský projekt pro předmět Programování mobilních aplikací.</p>

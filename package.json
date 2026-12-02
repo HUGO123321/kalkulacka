@@ -4,9 +4,9 @@
   "private": true,
   "description": "Vedecka kalkulacka – zaverecny projekt AP5PM",
   "scripts": {
-    "start": "ionic serve",
-    "build": "ng build",
-    "build:ionic": "ionic build",
+    "start": "ng serve scientific-calculator --host localhost --port 8100",
+    "build": "ng build scientific-calculator",
+    "build:ionic": "ng build scientific-calculator",
     "android:sync": "npm run build:ionic && cap sync android",
     "android:open": "cap open android"
   },
@@ -32,9 +32,8 @@
     "@angular/build": "^22.0.0",
     "@angular/cli": "^22.0.0",
     "@angular/compiler-cli": "^22.0.0",
+    "@capacitor/assets": "^4.0.0",
     "@capacitor/cli": "^8.5.0",
-    "@ionic/cli": "^7.2.0",
-    "typescript": "~6.0.0",
-    "@capacitor/assets": "^3.0.5"
+    "typescript": "~6.0.0"
   }
 }

@@ -1,10 +1,17 @@
+/**
+ * Komponenta spodní navigace.
+ * Vnořený IonRouterOutlet zobrazuje vybranou podstránku a IonTabBar
+ * poskytuje přepínání mezi kalkulačkou, historií a nastavením.
+ */
 import { Component } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
-import { IonIcon, IonLabel, IonRouterOutlet, IonTabBar, IonTabButton, IonTabs } from '@ionic/angular/standalone';
+import { IonIcon, IonLabel, IonRouterOutlet, IonTabBar, IonTabButton, IonTabs } from '@ionic/angular';
 
+// RouterLink propojuje tlačítka se skutečnými URL cestami.
 @Component({
   standalone: true,
   imports: [IonTabs, IonRouterOutlet, IonTabBar, IonTabButton, IonIcon, IonLabel, RouterLink, RouterLinkActive],
+  // Tři záložky sdílejí stejné navigační prostředí.
   template: `
     <ion-tabs>
       <ion-router-outlet />

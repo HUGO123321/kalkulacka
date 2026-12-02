@@ -1,14 +1,25 @@
 import { Injectable } from '@angular/core';
 import type { AngleMode } from '../models/calculation.model';
 
+/** Jednotlivý token rozpoznaný ve vstupním matematickém výrazu. */
 type Token = { kind: 'number' | 'name' | 'operator' | 'left' | 'right'; value: string };
 
-/** Bezpecny parser matematickych vyrazu. Nepouziva eval() ani Function(). */
+/**
+ * Bezpečný parser matematických výrazů. Nepoužívá eval() ani Function(),
+ * takže uživatelský vstup nikdy nespouští jako JavaScriptový kód.
+ * Parser je typu recursive-descent: každá vnořená funkce zpracovává
+ * jednu úroveň gramatiky (výraz, člen, unární operátor, mocnina...).
+ */
 @Injectable({ providedIn: 'root' })
 export class ExpressionEvaluatorService {
+  /**
+   * Veřejná metoda parseru. Nejprve sjednotí symboly násobení/dělení/minus,
+   * převede text na tokeny a následně vyhodnotí výraz podle precedence operátorů.
+   */
   evaluate(source: string, angleMode: AngleMode): number {
     const tokens = this.tokenize(source.replaceAll('×', '*').replaceAll('÷', '/').replaceAll('−', '-'));
     let position = 0;
+    // Pomocné funkce pro bezpečný pohyb v seznamu tokenů.
     const peek = () => tokens[position];
     const take = () => tokens[position++];
     const accept = (value: string) => {
@@ -19,6 +30,7 @@ export class ExpressionEvaluatorService {
       if (!accept(value)) throw new Error(`Očekáváno „${value}“`);
     };
 
+    // Nejnižší úroveň: sčítání a odčítání; jejich operandy jsou celé členy.
     const expression = (): number => {
       let value = term();
       while (peek()?.value === '+' || peek()?.value === '-') {
@@ -28,6 +40,7 @@ export class ExpressionEvaluatorService {
       }
       return value;
     };
+    // Násobení, dělení a modulo mají vyšší prioritu než + a -.
     const term = (): number => {
       let value = unary();
       while (['*', '/', '%'].includes(peek()?.value ?? '')) {
@@ -38,21 +51,25 @@ export class ExpressionEvaluatorService {
       }
       return value;
     };
+    // Unární plus/minus se aplikují před vyhodnocením mocniny.
     const unary = (): number => {
       if (accept('+')) return unary();
       if (accept('-')) return -unary();
       return power();
     };
+    // Mocnina; pravý operand se zpracuje rekurzivně, aby šlo použít záporný exponent.
     const power = (): number => {
       let value = postfix();
       if (accept('^')) value = Math.pow(value, unary());
       return value;
     };
+    // Postfixové operátory následují za hodnotou, například 5!.
     const postfix = (): number => {
       let value = primary();
       while (accept('!')) value = this.factorial(value);
       return value;
     };
+    // Základní hodnota: číslo, závorkovaný výraz, konstanta nebo funkce.
     const primary = (): number => {
       const token = take();
       if (!token) throw new Error('Neúplný výraz');
@@ -75,12 +92,14 @@ export class ExpressionEvaluatorService {
       throw new Error(`Neočekávaný symbol „${token.value}“`);
     };
 
+    // Po vyhodnocení nesmí zůstat žádný nezpracovaný token.
     const result = expression();
     if (position < tokens.length) throw new Error(`Neočekávaný symbol „${peek().value}“`);
     if (!Number.isFinite(result)) throw new Error('Výsledek není konečné číslo');
     return Object.is(result, -0) ? 0 : result;
   }
 
+  /** Rozdělí vstupní text na čísla, názvy funkcí, operátory a závorky. */
   private tokenize(source: string): Token[] {
     const tokens: Token[] = [];
     let i = 0;
@@ -103,6 +122,10 @@ export class ExpressionEvaluatorService {
     return tokens;
   }
 
+  /**
+   * Provede matematickou funkci. Goniometrické funkce převádí mezi stupni
+   * a radiány podle aktuálního nastavení; ostatní funkce používají Math API.
+   */
   private applyFunction(name: string, x: number, mode: AngleMode): number {
     const toRad = (value: number) => mode === 'DEG' ? value * Math.PI / 180 : value;
     const fromRad = (value: number) => mode === 'DEG' ? value * 180 / Math.PI : value;
@@ -120,6 +143,7 @@ export class ExpressionEvaluatorService {
     return result;
   }
 
+  /** Vypočítá faktoriál iterativně a odmítne neplatné nebo příliš velké vstupy. */
   private factorial(value: number): number {
     if (!Number.isInteger(value) || value < 0 || value > 170) throw new Error('Faktoriál vyžaduje celé číslo 0–170');
     let result = 1;

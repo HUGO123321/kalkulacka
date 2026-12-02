@@ -1,3 +1,4 @@
+<!-- Záhlaví historie; tlačítko pro smazání se ukáže jen při neprázdném seznamu. -->
 <ion-header class="ion-no-border">
   <ion-toolbar>
     <ion-title>Historie výpočtů</ion-title>
@@ -7,11 +8,13 @@
   </ion-toolbar>
 </ion-header>
 <ion-content>
+  <!-- Rozlišujeme načítání, prázdnou historii a seznam uložených záznamů. -->
   @if (!history.ready()) {
     <div class="empty-state">Načítám historii…</div>
   } @else if (history.records().length === 0) {
     <div class="empty-state"><div class="empty-icon">∑</div><h2>Zatím žádné výpočty</h2><p>Provedené výpočty se zobrazí zde.</p></div>
   } @else {
+    <!-- Každý záznam zobrazuje původní výraz, čas a výsledek. -->
     <ion-list lines="none" class="history-list">
       @for (record of history.records(); track record.id) {
         <ion-item class="history-item">

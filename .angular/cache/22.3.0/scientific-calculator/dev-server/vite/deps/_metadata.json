@@ -1,0 +1,154 @@
+{
+  "hash": "0abb60e4",
+  "configHash": "107e6282",
+  "lockfileHash": "b45054dd",
+  "browserHash": "9da208e9",
+  "optimized": {
+    "@angular/common": {
+      "src": "../../../../../../../node_modules/@angular/common/fesm2022/common.mjs",
+      "file": "@angular_common.js",
+      "fileHash": "6475e8a5",
+      "needsInterop": false
+    },
+    "@angular/core": {
+      "src": "../../../../../../../node_modules/@angular/core/fesm2022/core.mjs",
+      "file": "@angular_core.js",
+      "fileHash": "08d0f0ee",
+      "needsInterop": false
+    },
+    "@angular/platform-browser": {
+      "src": "../../../../../../../node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs",
+      "file": "@angular_platform-browser.js",
+      "fileHash": "8ae08d9c",
+      "needsInterop": false
+    },
+    "@angular/router": {
+      "src": "../../../../../../../node_modules/@angular/router/fesm2022/router.mjs",
+      "file": "@angular_router.js",
+      "fileHash": "1d991b19",
+      "needsInterop": false
+    },
+    "@capacitor/haptics": {
+      "src": "../../../../../../../node_modules/@capacitor/haptics/dist/esm/index.js",
+      "file": "@capacitor_haptics.js",
+      "fileHash": "ecb69649",
+      "needsInterop": false
+    },
+    "@capacitor/preferences": {
+      "src": "../../../../../../../node_modules/@capacitor/preferences/dist/esm/index.js",
+      "file": "@capacitor_preferences.js",
+      "fileHash": "5f86b28c",
+      "needsInterop": false
+    },
+    "@ionic/angular": {
+      "src": "../../../../../../../node_modules/@ionic/angular/dist/standalone/index.js",
+      "file": "@ionic_angular.js",
+      "fileHash": "1e6a0b84",
+      "needsInterop": false
+    },
+    "ionicons": {
+      "src": "../../../../../../../node_modules/ionicons/dist/index.js",
+      "file": "ionicons.js",
+      "fileHash": "7a1f6c9f",
+      "needsInterop": false
+    },
+    "ionicons/icons": {
+      "src": "../../../../../../../node_modules/ionicons/icons/index.mjs",
+      "file": "ionicons_icons.js",
+      "fileHash": "dca15fe4",
+      "needsInterop": false
+    },
+    "zone.js": {
+      "src": "../../../../../../../node_modules/zone.js/fesm2015/zone.js",
+      "file": "zone__js.js",
+      "fileHash": "f29b9965",
+      "needsInterop": true
+    }
+  },
+  "chunks": {
+    "asyncToGenerator-Byb5jPv1": {
+      "file": "asyncToGenerator-Byb5jPv1.js",
+      "isDynamicEntry": false
+    },
+    "common-BEQlch7y": {
+      "file": "common-BEQlch7y.js",
+      "isDynamicEntry": false
+    },
+    "core-Byp91Oz2": {
+      "file": "core-Byp91Oz2.js",
+      "isDynamicEntry": false
+    },
+    "dist-BH8GQ6wX": {
+      "file": "dist-BH8GQ6wX.js",
+      "isDynamicEntry": false
+    },
+    "objectSpread2-7HcptuV8": {
+      "file": "objectSpread2-7HcptuV8.js",
+      "isDynamicEntry": false
+    },
+    "p-BMPN55of-0t_GvYd8": {
+      "file": "p-BMPN55of-0t_GvYd8.js",
+      "isDynamicEntry": false
+    },
+    "p-BgjAK-TD-BqaVR8zr": {
+      "file": "p-BgjAK-TD-BqaVR8zr.js",
+      "isDynamicEntry": false
+    },
+    "p-BumInQYT-ck7Xq7bI": {
+      "file": "p-BumInQYT-ck7Xq7bI.js",
+      "isDynamicEntry": false
+    },
+    "p-C5zGntuD-rRA5u5cY": {
+      "file": "p-C5zGntuD-rRA5u5cY.js",
+      "isDynamicEntry": true
+    },
+    "p-C8n1kmjg-Bvlax8Xc": {
+      "file": "p-C8n1kmjg-Bvlax8Xc.js",
+      "isDynamicEntry": true
+    },
+    "p-CmDwAGfM-Dy3s2rFg": {
+      "file": "p-CmDwAGfM-Dy3s2rFg.js",
+      "isDynamicEntry": true
+    },
+    "p-CyKwPay6-BkhJrgr7": {
+      "file": "p-CyKwPay6-BkhJrgr7.js",
+      "isDynamicEntry": false
+    },
+    "p-D0YpjgON-Cx30wXhS": {
+      "file": "p-D0YpjgON-Cx30wXhS.js",
+      "isDynamicEntry": false
+    },
+    "p-DWh32GVO-CBh3K9ik": {
+      "file": "p-DWh32GVO-CBh3K9ik.js",
+      "isDynamicEntry": true
+    },
+    "p-ZjP4CjeZ-B7n67IAv": {
+      "file": "p-ZjP4CjeZ-B7n67IAv.js",
+      "isDynamicEntry": false
+    },
+    "p-vBBGetx6-BVz52osL": {
+      "file": "p-vBBGetx6-BVz52osL.js",
+      "isDynamicEntry": false
+    },
+    "platform-browser-B-0sq6wM": {
+      "file": "platform-browser-B-0sq6wM.js",
+      "isDynamicEntry": false
+    },
+    "router-DocOXrNZ": {
+      "file": "router-DocOXrNZ.js",
+      "isDynamicEntry": false
+    },
+    "standalone-DRacXzB5": {
+      "file": "standalone-DRacXzB5.js",
+      "isDynamicEntry": false
+    },
+    "web-C-yGhQKc": {
+      "file": "web-C-yGhQKc.js",
+      "isDynamicEntry": true
+    },
+    "web-CX1HCFgO": {
+      "file": "web-CX1HCFgO.js",
+      "isDynamicEntry": true
+    }
+  }
+}
